@@ -1,0 +1,33 @@
+version: '3.9'
+services:
+  app:
+    build: .
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://user:password@postgres/softwaresales
+      - SECRET_KEY=change-me-in-production
+      - FRONTEND_URL=http://localhost:3000
+      - ENVIRONMENT=development
+      - DEBUG=True
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    restart: always
+
+  postgres:
+    image: postgres:14
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=softwaresales
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: always
+
+  redis:
+    image: redis:7
+    restart: always
+
+volumes:
+  postgres-data:
