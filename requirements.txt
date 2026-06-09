@@ -1,26 +1,17 @@
-# Web framework
-fastapi==0.115.0
-uvicorn[standard]==0.30.0
-
-# Database
-sqlalchemy==2.0.36
-asyncpg==0.29.0
-alembic==1.13.3
-
-# Auth
-python-jose[cryptography]==3.3.0
-passlib[bcrypt]==1.7.4
-httpx==0.27.0
-pydantic-settings==2.5.2
-
-# Payments
-stripe==10.12.0
-
-# Email
-python-multipart==0.0.12
-
-# Storage
-boto3==1.35.0
-
-# Utils
-python-dotenv==1.0.1
+fastapi
+uvicorn
+psycopg2-binary
+pydantic
+sqlalchemy
+alembic
+asyncpg
+python-dotenv
+pydantic-settings
+sendgrid
+stripe
+boto3
+aiosqlite
+python-multipart
+python-jose
+passlib
+python-jose[cryptography]
